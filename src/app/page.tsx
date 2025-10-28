@@ -23,9 +23,8 @@ export default function Home() {
       <div className="relative z-10 flex flex-col items-center w-full">
         <header className="mb-8 text-center">
           <h1 className="font-headline text-5xl sm:text-6xl md:text-7xl font-bold text-primary tracking-wider uppercase animate-pulse" style={{textShadow: '0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))'}}>
-            Tempus Fugit
+            Tempus
           </h1>
-          <p className="mt-2 text-md sm:text-lg text-primary/70 font-body">Elegancia en la Medición del Tiempo</p>
         </header>
 
         <Tabs defaultValue="clock" className="w-full max-w-md sm:max-w-lg">
@@ -64,7 +63,7 @@ export default function Home() {
         </Tabs>
 
         <footer className="mt-8 text-center text-sm text-primary/50 font-body">
-          {footerYear !== null && <p>&copy; {footerYear} Tempus Fugit. Todos los derechos reservados.</p>}
+          {footerYear !== null && <p>&copy; {footerYear} Tempus. Todos los derechos reservados.</p>}
         </footer>
       </div>
     </main>

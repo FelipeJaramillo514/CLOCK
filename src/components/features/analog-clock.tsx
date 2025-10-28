@@ -31,6 +31,7 @@ const AnalogClock = () => {
   const hourHandRotation = (hours % 12) * 30 + minutes * 0.5;
 
   const clockTicks = Array.from({ length: 60 }, (_, i) => i);
+  const hourNumbers = Array.from({ length: 12 }, (_, i) => i + 1);
 
   return (
     <div className="relative w-full h-full max-w-xs max-h-xs aspect-square" aria-label={`Hora actual: ${time.toLocaleTimeString()}`}>
@@ -52,11 +53,34 @@ const AnalogClock = () => {
           >
             <div className={cn(
               "absolute top-[3px] left-1/2 -translate-x-1/2 bg-primary/70",
-              tick % 15 === 0 ? 'w-[3px] h-6 rounded-full' : 
-              tick % 5 === 0 ? 'w-1 h-4 rounded-full' : 'w-0.5 h-2 rounded-full opacity-50'
+              tick % 15 === 0 ? 'w-0.5 h-6 rounded-full' : 
+              tick % 5 === 0 ? 'w-0.5 h-4 rounded-full' : 'w-px h-2 rounded-full opacity-50'
             )} />
           </div>
         ))}
+      </div>
+      
+      {/* Numeros del reloj */}
+      <div className="absolute inset-0">
+        {hourNumbers.map((hour) => {
+            const angle = (hour * 30) - 90; // -90 para empezar desde la parte superior
+            const x = 50 + 40 * Math.cos(angle * Math.PI / 180);
+            const y = 50 + 40 * Math.sin(angle * Math.PI / 180);
+          return (
+            <div
+              key={`hour-${hour}`}
+              className="absolute text-primary font-headline text-xl"
+              style={{ 
+                  top: `${y}%`, 
+                  left: `${x}%`,
+                  transform: 'translate(-50%, -50%)',
+                  textShadow: '0 0 5px hsl(var(--primary)/0.7)'
+              }}
+            >
+              {hour}
+            </div>
+          )
+        })}
       </div>
 
       {/* Centro del reloj */}
@@ -65,25 +89,25 @@ const AnalogClock = () => {
 
       {/* Manecillas */}
       {/* Horas */}
-      <div className="absolute top-0 left-0 w-full h-full flex justify-center items-center z-10">
-        <div className="w-1 h-1/2 origin-bottom" style={{ transform: `rotate(${hourHandRotation}deg)`}}>
-          <div className="w-full h-[60%] bg-foreground rounded-t-full shadow-[0_0_10px_hsl(var(--foreground)/0.7)]" />
+      <div className="absolute inset-0 flex justify-center items-center z-10" style={{ transform: `rotate(${hourHandRotation}deg)`}}>
+        <div className="w-1 h-1/2">
+          <div className="w-full h-[60%] bg-foreground rounded-t-full shadow-[0_0_10px_hsl(var(--foreground)/0.7)]" style={{ transform: 'translateY(-100%)' }}/>
         </div>
       </div>
 
       {/* Minutos */}
-      <div className="absolute top-0 left-0 w-full h-full flex justify-center items-center z-10">
-        <div className="w-0.5 h-1/2 origin-bottom" style={{ transform: `rotate(${minuteHandRotation}deg)` }}>
-          <div className="w-full h-[85%] bg-foreground rounded-t-full shadow-[0_0_8px_hsl(var(--foreground)/0.5)]" />
+      <div className="absolute inset-0 flex justify-center items-center z-10" style={{ transform: `rotate(${minuteHandRotation}deg)` }}>
+        <div className="w-0.5 h-1/2">
+          <div className="w-full h-[85%] bg-foreground rounded-t-full shadow-[0_0_8px_hsl(var(--foreground)/0.5)]" style={{ transform: 'translateY(-100%)' }} />
         </div>
       </div>
       
       {/* Segundos */}
-      <div className="absolute top-0 left-0 w-full h-full flex justify-center items-center z-[11]">
-        <div className="w-0.5 h-1/2 origin-bottom" style={{ transform: `rotate(${secondHandRotation}deg)` }}>
-            <div className="absolute bottom-[90%] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent"></div>
-            <div className="w-full h-full bg-accent rounded-t-full shadow-[0_0_10px_hsl(var(--accent))]"></div>
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-10 bg-accent rounded-b-full blur-sm opacity-50"></div>
+      <div className="absolute inset-0 flex justify-center items-center z-[11]" style={{ transform: `rotate(${secondHandRotation}deg)` }}>
+        <div className="w-0.5 h-1/2">
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent"></div>
+            <div className="w-full h-full bg-accent rounded-t-full shadow-[0_0_10px_hsl(var(--accent))]" style={{ transform: 'translateY(-100%)' }}></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-2 h-10 bg-accent rounded-b-full blur-sm opacity-50" style={{ transform: 'translateY(-20%)' }}></div>
         </div>
       </div>
     </div>

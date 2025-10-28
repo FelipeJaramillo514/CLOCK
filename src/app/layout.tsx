@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Tempus Fugit',
-  description: 'Elegancia en la Medición del Tiempo',
+  title: 'Tempus',
+  description: 'Medición del Tiempo',
 };
 
 export default function RootLayout({
