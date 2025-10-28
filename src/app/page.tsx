@@ -18,47 +18,50 @@ export default function Home() {
 
   return (
     <main className="flex flex-col items-center justify-center min-h-screen bg-background p-4 sm:p-6 md:p-8">
-      <header className="mb-8 text-center">
-        <h1 className="font-headline text-5xl sm:text-6xl md:text-7xl font-bold text-primary tracking-tight">
-          Tempus Fugit
-        </h1>
-        <p className="mt-2 text-lg text-muted-foreground font-body">Elegance in Timekeeping</p>
-      </header>
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-background via-indigo-950/40 to-background z-0"></div>
+      <div className="z-10 flex flex-col items-center">
+        <header className="mb-8 text-center">
+          <h1 className="font-headline text-6xl sm:text-7xl md:text-8xl font-bold text-primary tracking-wider uppercase animate-pulse" style={{textShadow: '0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))'}}>
+            Tempus Fugit
+          </h1>
+          <p className="mt-2 text-lg text-primary/70 font-body">Elegancia en la Medición del Tiempo</p>
+        </header>
 
-      <Tabs defaultValue="clock" className="w-full max-w-md">
-        <TabsList className="grid w-full grid-cols-3 bg-primary/5 rounded-lg h-12">
-          <TabsTrigger value="clock" className="font-body text-sm h-full rounded-[0.3rem]">
-            <Clock className="w-4 h-4 mr-2" />
-            Clock
-          </TabsTrigger>
-          <TabsTrigger value="stopwatch" className="font-body text-sm h-full rounded-[0.3rem]">
-            <Timer className="w-4 h-4 mr-2" />
-            Stopwatch
-          </TabsTrigger>
-          <TabsTrigger value="alarms" className="font-body text-sm h-full rounded-[0.3rem]">
-            <AlarmClock className="w-4 h-4 mr-2" />
-            Alarms
-          </TabsTrigger>
-        </TabsList>
+        <Tabs defaultValue="clock" className="w-full max-w-md">
+          <TabsList className="grid w-full grid-cols-3 bg-secondary/30 backdrop-blur-sm rounded-xl h-14 border border-border">
+            <TabsTrigger value="clock" className="font-body text-base h-full rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary data-[state=active]:shadow-[0_0_15px_hsl(var(--primary)/0.5)]">
+              <Clock className="w-5 h-5 mr-2" />
+              Reloj
+            </TabsTrigger>
+            <TabsTrigger value="stopwatch" className="font-body text-base h-full rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary data-[state=active]:shadow-[0_0_15px_hsl(var(--primary)/0.5)]">
+              <Timer className="w-5 h-5 mr-2" />
+              Cronómetro
+            </TabsTrigger>
+            <TabsTrigger value="alarms" className="font-body text-base h-full rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary data-[state=active]:shadow-[0_0_15px_hsl(var(--primary)/0.5)]">
+              <AlarmClock className="w-5 h-5 mr-2" />
+              Alarmas
+            </TabsTrigger>
+          </TabsList>
 
-        <Card className="mt-6 border-2 border-primary/5 bg-card shadow-2xl shadow-primary/5 rounded-xl">
-          <TabsContent value="clock" className="m-0 focus-visible:ring-0">
-            <CardContent className="p-6 sm:p-8 flex items-center justify-center">
-              <AnalogClock />
-            </CardContent>
-          </TabsContent>
-          <TabsContent value="stopwatch" className="m-0 focus-visible:ring-0">
-            <Stopwatch />
-          </TabsContent>
-          <TabsContent value="alarms" className="m-0 focus-visible:ring-0">
-            <Alarms />
-          </TabsContent>
-        </Card>
-      </Tabs>
+          <Card className="mt-6 border-2 border-border bg-card/50 backdrop-blur-sm shadow-2xl shadow-primary/10 rounded-2xl">
+            <TabsContent value="clock" className="m-0 focus-visible:ring-0">
+              <CardContent className="p-6 sm:p-8 flex items-center justify-center">
+                <AnalogClock />
+              </CardContent>
+            </TabsContent>
+            <TabsContent value="stopwatch" className="m-0 focus-visible:ring-0">
+              <Stopwatch />
+            </TabsContent>
+            <TabsContent value="alarms" className="m-0 focus-visible:ring-0">
+              <Alarms />
+            </TabsContent>
+          </Card>
+        </Tabs>
 
-      <footer className="mt-8 text-center text-sm text-muted-foreground font-body">
-        {footerYear !== null && <p>&copy; {footerYear} Tempus Fugit. All rights reserved.</p>}
-      </footer>
+        <footer className="mt-8 text-center text-sm text-primary/50 font-body">
+          {footerYear !== null && <p>&copy; {footerYear} Tempus Fugit. Todos los derechos reservados.</p>}
+        </footer>
+      </div>
     </main>
   );
 }

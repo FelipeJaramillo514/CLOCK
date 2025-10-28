@@ -16,7 +16,7 @@ const AnalogClock = () => {
 
   if (!time) {
     return (
-      <div className="relative w-64 h-64">
+      <div className="relative w-72 h-72">
         <Skeleton className="w-full h-full rounded-full" />
       </div>
     );
@@ -33,8 +33,9 @@ const AnalogClock = () => {
   const clockTicks = Array.from({ length: 12 }, (_, i) => i + 1);
 
   return (
-    <div className="relative w-64 h-64 rounded-full bg-card border-8 border-primary/5 shadow-inner" aria-label={`Current time: ${time.toLocaleTimeString()}`}>
-      <div className="absolute top-1/2 left-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent z-20 shadow-md border-2 border-card" />
+    <div className="relative w-72 h-72 rounded-full bg-secondary/20 border-4 border-primary/20 shadow-lg shadow-primary/20" aria-label={`Hora actual: ${time.toLocaleTimeString()}`}>
+      <div className="absolute top-0 left-0 w-full h-full rounded-full shadow-[inset_0_0_20px_hsl(var(--primary)/0.4)]"></div>
+      <div className="absolute top-1/2 left-1/2 w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary z-20 shadow-md border-2 border-background" />
 
       {clockTicks.map((tick) => (
         <div
@@ -43,27 +44,26 @@ const AnalogClock = () => {
           style={{ transform: `rotate(${tick * 30}deg)` }}
         >
           <div className={cn(
-            "absolute top-[6px] left-1/2 -translate-x-1/2 bg-muted-foreground/80",
-            tick % 3 === 0 ? 'w-0.5 h-4 rounded-full' : 'w-px h-2 rounded-full'
+            "absolute top-[6px] left-1/2 -translate-x-1/2",
+            tick % 3 === 0 ? 'w-1 h-5 rounded-full bg-primary' : 'w-0.5 h-3 rounded-full bg-primary/50'
           )} />
         </div>
       ))}
 
-      <div
-        className="absolute bottom-1/2 left-1/2 origin-bottom rounded-t-full bg-primary z-10"
-        style={{ width: '4px', height: '28%', transform: `translateX(-50%) rotate(${hourHandRotation}deg)`, transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-1/2 left-1/2 origin-bottom rounded-t-full bg-primary z-10"
-        style={{ width: '3px', height: '40%', transform: `translateX(-50%) rotate(${minuteHandRotation}deg)`, transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-1/2 left-1/2 w-0.5 origin-bottom rounded-t-full bg-accent z-10"
-        style={{ height: '45%', transform: `translateX(-50%) rotate(${secondHandRotation}deg)` }}
-        aria-hidden="true"
-      />
+      {/* Hour Hand */}
+      <div className="absolute top-1/2 left-1/2 origin-center z-10" style={{ transform: `rotate(${hourHandRotation - 90}deg)`}}>
+        <div className="w-16 h-1 bg-foreground rounded-l-full" style={{ boxShadow: '0 0 5px hsl(var(--foreground))' }} />
+      </div>
+
+      {/* Minute Hand */}
+      <div className="absolute top-1/2 left-1/2 origin-center z-10" style={{ transform: `rotate(${minuteHandRotation - 90}deg)` }}>
+        <div className="w-24 h-0.5 bg-foreground rounded-l-full" />
+      </div>
+      
+      {/* Second Hand */}
+      <div className="absolute top-1/2 left-1/2 origin-center z-10" style={{ transform: `rotate(${secondHandRotation - 90}deg)` }}>
+        <div className="w-28 h-0.5 bg-accent rounded-l-full" style={{ boxShadow: '0 0 8px hsl(var(--accent))' }} />
+      </div>
     </div>
   );
 };
