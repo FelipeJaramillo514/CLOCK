@@ -48,12 +48,12 @@ const Stopwatch = () => {
 
   return (
     <>
-      <CardContent className="p-8 flex items-center justify-center min-h-[288px]">
+      <CardContent className="p-8 flex items-center justify-center flex-grow">
         <div className="font-mono text-7xl sm:text-8xl font-bold text-center text-primary tracking-tighter" aria-live="polite" aria-atomic="true" style={{textShadow: '0 0 10px hsl(var(--primary)/0.7)'}}>
           {formatTime(time)}
         </div>
       </CardContent>
-      <CardFooter className="flex justify-center gap-4 p-4 bg-secondary/30 border-t">
+      <CardFooter className="flex justify-center gap-4 p-4 bg-secondary/30 border-t shrink-0">
         <Button size="lg" onClick={handleStartStop} className="w-36 font-body">
           {isRunning ? <Square className="mr-2" /> : <Play className="mr-2" />}
           {isRunning ? 'Parar' : 'Iniciar'}

@@ -81,11 +81,11 @@ const Alarms = () => {
 
   return (
     <>
-      <CardContent className="p-0">
-        <ScrollArea className="h-[288px]">
+      <CardContent className="p-0 flex-grow">
+        <ScrollArea className="h-full">
           <div className="p-6 space-y-4">
           {alarms.length === 0 ? (
-            <div className="text-center text-muted-foreground pt-28 font-body">No hay alarmas configuradas.</div>
+            <div className="text-center text-muted-foreground pt-20 font-body">No hay alarmas configuradas.</div>
           ) : (
             alarms.sort((a, b) => a.time.localeCompare(b.time)).map(alarm => (
               <div key={alarm.id} className="flex items-center justify-between bg-secondary/30 p-4 rounded-lg border border-border">
@@ -109,7 +109,7 @@ const Alarms = () => {
           </div>
         </ScrollArea>
       </CardContent>
-      <CardFooter className="flex justify-center p-4 bg-secondary/30 border-t">
+      <CardFooter className="flex justify-center p-4 bg-secondary/30 border-t shrink-0">
         <Dialog open={isAddDialogOpen} onOpenChange={setAddDialogOpen}>
           <DialogTrigger asChild>
             <Button size="lg" className="w-full font-body">
